@@ -2,8 +2,8 @@
 
 React로 만든 할 일 관리 SPA입니다. 할 일(제목·우선순위·마감일·메모·완료 여부)을 등록/조회/수정/삭제할 수 있고, 데이터는 Supabase에 저장됩니다. 로그인한 사용자는 본인의 할 일만 볼 수 있습니다.
 
-- 배포 URL: `https://<배포 후 채우기>`
-- GitHub: `https://github.com/<계정>/todolog`
+- 배포 URL: https://b1nnas2.github.io/todolog/
+- GitHub: https://github.com/b1nnas2/todolog
 
 ## 기술 스택
 
@@ -15,7 +15,7 @@ React로 만든 할 일 관리 SPA입니다. 할 일(제목·우선순위·마�
 | 백엔드 | Supabase (PostgreSQL + Auth) — `@supabase/supabase-js` v2 |
 | 상태 관리 | `useState` / `useEffect` / 커스텀 훅 / Context API |
 | 스타일 | 순수 CSS (`src/index.css`) |
-| 배포 | Vercel (Netlify 도 지원: `public/_redirects`) |
+| 배포 | GitHub Pages + GitHub Actions (Vercel·Netlify 설정 파일도 포함) |
 
 ## 로컬 실행 방법
 
@@ -44,11 +44,17 @@ npm run preview
 3. **Authentication → Sign In / Providers → Email** 에서 *Confirm email* 을 끄면 가입 즉시 로그인됩니다
 4. **Project Settings → API** 의 `Project URL`, `anon public` 키를 `.env` 에 입력
 
-### 배포 (Vercel)
+### 배포 (GitHub Pages)
 
-1. GitHub 레포를 Vercel 에 Import (Framework: Vite 자동 인식)
-2. **Settings → Environment Variables** 에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` 등록 후 Deploy
-3. `vercel.json` 의 rewrite 설정 덕분에 `/todos/3` 같은 주소로 새로고침해도 404 가 나지 않습니다
+`main` 브랜치에 push 하면 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 이 자동으로 빌드·배포합니다.
+
+1. 저장소 **Settings → Secrets and variables → Actions** 에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` 등록
+   (키는 코드에 없고, 빌드할 때만 Secrets 에서 주입됩니다)
+2. **Settings → Pages → Source** 를 *GitHub Actions* 로 설정
+3. `BASE_PATH=/todolog/` 로 빌드하고 라우터 `basename` 도 같은 경로로 맞춥니다
+4. `index.html` 을 `404.html` 로 복사해, `/todolog/todos/3` 같은 주소로 새로고침해도 앱이 열립니다
+
+Vercel 로 배포하려면 레포를 Import 하고 Environment Variables 에 위 두 값을 등록하면 됩니다 (`vercel.json` 포함).
 
 > 환경변수가 빠진 채 배포되면 화면 상단에 빨간 경고 배너가 뜨고, 데이터 화면이 에러 상태로 표시됩니다.
 
