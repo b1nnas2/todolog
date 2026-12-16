@@ -1,0 +1,12 @@
+node_modules
+dist
+.vercel
+.netlify
+
+# 환경변수 (API Key) — 절대 커밋하지 않음
+.env
+.env.local
+.env.*.local
+
+.DS_Store
+*.log
